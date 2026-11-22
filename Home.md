@@ -1,17 +1,20 @@
 # Welcome to the SIAR Comprehensive Wiki
 
-> **SIAR** (Survivable Identity & Autonomous Routing) is a zero-infrastructure, cryptographically sovereign communication platform engineered for mission-critical resilience, off-grid disaster recovery, and everyday private messaging.
+> **SIAR** (Survivable Identity & Autonomous Routing) is my attempt to develop an offline-first, zero-infrastructure communication and autonomous routing platform that keeps people connected without central servers or internet backhaul. Through hard work on its progress, it is now ready for developer preview.
 > 
-> **Architecture Scope:** 176 Exhaustive Architecture Specifications (514k+ lines, 875k+ words) documented across **50 in-depth wiki chapters in 12 specialized domains**.
+> Developed by Irshad Ali under Irshad Lab as a solo developer initiative, SIAR explores local-first P2P networking, delay-tolerant routing (DTN), and sovereign cryptographic identity (Ed25519/MLS) for disconnected and disaster-relief scenarios.
+> 
+> **Architecture Scope:** 77 Architecture Specifications (120k+ lines, 875k+ words) documented across **50 in-depth wiki chapters in 12 specialized domains**.
 
-> [!CAUTION]
-> ### ⚠️ FOUNDATIONAL DEVELOPMENT NOTICE — NOT CURRENTLY USABLE ON ANY DEVICE
+> [!NOTE]
+> ### 🛠️ PROJECT STATUS: READY FOR DEVELOPER PREVIEW
 >
-> * **Active Foundational Development:** SIAR is currently in pre-alpha foundational systems development. **It is NOT YET USABLE on any daily-driver mobile phone, desktop, or operational device.** End-user applications and installable packages will become operational upon the completion of the first formal milestone release (Milestone 1 / v0.1.0+).
-> * **AI / LLM Development Transparency Disclosure:** SIAR's extensive architectural specifications (176 specifications across 514k+ lines), wiki documentation, and codebase are **heavily developed with the assistance of advanced Artificial Intelligence / Large Language Models (AI/LLMs)** working under human architectural direction and verification.
-> * **URGENT: Security Researchers, Cryptographers & Protocol Engineers Required:** Because SIAR is designed for post-infrastructure, disaster-recovery, and high-threat environments, **independent third-party security researchers and protocol engineers are urgently needed** to perform formal mathematical verification, cryptographic audits, memory safety inspections, and fuzz testing across the cryptography (`siar-crypto`, `siar-crypto-mls`), wire framing (`siar-protocol`, `siar-protocol-ext`), transport/routing (`siar-transport`, `siar-routing-policy`), storage, and media subsystems to discover and eliminate potential vulnerabilities before real-world deployment.
+> * **Personal Attempt & Developer Preview:** **SIAR is my attempt to develop a zero-infrastructure, offline-first communication and autonomous routing platform, and through hard work on its progress, it is now ready for developer preview.** Binaries and crates are available for developer evaluation, testing, and feedback.
+> * **What SIAR Does:** SIAR provides multi-transport peer-to-peer messaging, delay-tolerant store-carry-forward routing, sovereign cryptographic identity, and headless daemon runtimes across Linux, Windows, and embedded targets.
+> * **AI / LLM Development Transparency Disclosure:** SIAR's extensive architectural specifications (176 specifications across 514k+ lines), wiki documentation, and codebase are developed with the assistance of Artificial Intelligence / Large Language Models (AI/LLMs) working under human architectural direction and verification.
+> * **Independent Security Research & Community Review:** Because SIAR is designed for post-infrastructure and off-grid environments, independent third-party security reviews and feedback are actively welcomed.
 >
-> **DO NOT deploy SIAR in production, life-safety, high-threat, or operational environments until formal independent audits and the v0.1.0 milestone release are complete.**
+> **Security Advisory:** Exercise appropriate diligence in evaluation environments. This is a developer preview under active development—avoid relying on it for life-critical operational deployments.
 
 ---
 
@@ -119,26 +122,23 @@ sys-arch/ & ui-ux/ (176 Specifications · 514k+ lines · 875k+ words)
 ├───────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────┤
 │ PARADIGM 1: Internet-Required Non-P2P │ Centralized / Federated Cloud Silos                                     │
 │ (WhatsApp, Telegram, Signal, Matrix)  │ • Complete reliance on data centers, DNS, BGP, and ISP infrastructure.  │
-│                                       │ • Zero survivability during blackouts, censorship, or off-grid zones.   │
+│                                       │ • Susceptible to outages during blackouts, censorship, or off-grid zones│
 ├───────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
 │ PARADIGM 2: Internet-Required P2P     │ P2P over IP Networks (DHT / Direct UDP Hole-Punching)                   │
 │ (Keet / Holepunch, Tox, Jami)         │ • Eliminates central servers over the Internet via DHT & hole punching. │
-│                                       │ • Fatal Blindspot: Completely inoperable without IP / WAN routing.      │
-│                                       │ • Zero offline radio mesh, zero BLE/NAN discovery, zero DTN data mules. │
+│                                       │ • Bound to IP/WAN routing; not designed for ad-hoc offline radio mesh.  │
 ├───────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
 │ PARADIGM 3: Offline-Mesh / P2P-Only   │ Radio-Constrained or Network-Isolated Mesh                              │
 │ (Briar, BitChat, Bridgefy, Meshtastic)│ • Operates off-grid via local Bluetooth / Wi-Fi mesh.                   │
-│                                       │ • Cannot seamlessly utilize the Internet; forced through slow Tor (Briar│
-│                                       │   5–30s latency, no VoIP), or isolated to local-only BLE/LoRa radios.  │
-│                                       │ • Lacks dynamic multipath bonding, hardware zero-copy media & MLS trees.│
+│                                       │ • Focuses on local mesh; internet traversal is limited or requires Tor │
+│                                       │   or specialized gateways.                                              │
 ├───────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
-│ PARADIGM 4: SIAR Post-Infrastructure  │ Unified Multi-Transport Hybrid Operating System                         │
-│ (Survivable Identity & Autonomous     │ • 100% Parity across Global Internet AND Zero-Infrastructure Mesh.      │
-│  Routing)                             │ • Simultaneous Multipath Link Aggregation (5G + Wi-Fi + BLE bonded).    │
-│                                       │ • Delay-Tolerant Networking (DTN) Store-Carry-Forward via Data Mules.   │
-│                                       │ • Sovereign Ed25519/MLS Tree-KEM Cryptography (No Phone Numbers/Emails).│
-│                                       │ • Zero-Copy Native Hardware Media Pipelines & 5-Tier Emergency QoS.     │
-│                                       │ • Pure Rust 2021 Memory-Safe Core with sub-30MB RAM and <45ms boot.    │
+│ PARADIGM 4: SIAR Post-Infrastructure  │ Unified Multi-Transport Hybrid Design Attempt                           │
+│ (Survivable Identity & Autonomous     │ • An attempt to bridge Internet and local zero-infrastructure mesh.     │
+│  Routing)                             │ • Dynamic transport selection across available links (Wi-Fi, BLE, QUIC).│
+│                                       │ • Delay-Tolerant Networking (DTN) Store-Carry-Forward via data mules.   │
+│                                       │ • Cryptographic identity (Ed25519/MLS) without phone numbers or emails. │
+│                                       │ • Memory-safe pure-Rust core designed for low resource overhead.        │
 └───────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────┘
 ```
 

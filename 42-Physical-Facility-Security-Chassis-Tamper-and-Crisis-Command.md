@@ -8,7 +8,7 @@
 
 ## 1. The Physical Threat Horizon: Beyond Network Packets
 
-When cryptographic cipher suites and overlay routing protocols are mathematically impenetrable, sophisticated adversaries (nation-state intelligence agencies, militarized police units, hostile private intelligence contractors) bypass software defenses by attacking **physical infrastructure directly**:
+Even when cryptographic cipher suites and overlay routing protocols are robustly implemented, sophisticated adversaries (nation-state intelligence agencies, militarized police units, hostile private intelligence contractors) bypass software defenses by attacking **physical infrastructure directly**:
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────┐

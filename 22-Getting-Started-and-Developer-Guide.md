@@ -2,17 +2,17 @@
 
 > **Target Audience:** Core Contributors, Integration Engineers, Application Developers, Security Researchers  
 > **Repository:** [`github.com/irshadlab/siar`](https://github.com/irshadlab/siar)  
-> **Workspace Composition:** 39 Domain Crates, 4 Applications, 176 Architecture Specifications  
+> **Workspace Composition:** 48 Domain Crates, 6 Applications, 50 Architecture Specifications  
 > **Complements:** [`SIAR_SYSTEM_ARCHITECTURE_DESIGN_RATIONALE.md`](../SIAR_SYSTEM_ARCHITECTURE_DESIGN_RATIONALE.md) (§2.17), [Wiki Chapter 21](21-Testing-Fuzzing-and-Network-Diagnostics.md), [Wiki Chapter 45](45-Engineering-Traceability-Knowledge-Graph-and-Release-Evidence.md)
 
-> [!CAUTION]
-> ### ⚠️ FOUNDATIONAL DEVELOPMENT NOTICE — NOT CURRENTLY USABLE ON ANY DEVICE
+> [!NOTE]
+> ### 🚀 PRE-RELEASE ALPHA RELEASED
 >
-> * **Active Foundational Development:** SIAR is currently in pre-alpha foundational systems development. **It is NOT YET USABLE on any daily-driver mobile phone, desktop, or operational device.** End-user applications and installable packages will become operational upon the completion of the first formal milestone release (Milestone 1 / v0.1.0+).
-> * **AI / LLM Development Transparency Disclosure:** SIAR's extensive architectural specifications (176 specifications across 514k+ lines), wiki documentation, and codebase are **heavily developed with the assistance of advanced Artificial Intelligence / Large Language Models (AI/LLMs)** working under human architectural direction and verification.
-> * **URGENT: Security Researchers, Cryptographers & Protocol Engineers Required:** Because SIAR is designed for post-infrastructure, disaster-recovery, and high-threat environments, **independent third-party security researchers and protocol engineers are urgently needed** to perform formal mathematical verification, cryptographic audits, memory safety inspections, and fuzz testing across the cryptography (`siar-crypto`, `siar-crypto-mls`), wire framing (`siar-protocol`, `siar-protocol-ext`), transport/routing (`siar-transport`, `siar-routing-policy`), storage, and media subsystems to discover and eliminate potential vulnerabilities before real-world deployment.
+> * **Pre-Release Alpha Available:** SIAR pre-release alpha packages and binaries (`siar`, `siar-daemon`, `siar-desktop`) are now released and available for developer evaluation, testing, and mesh deployments across Linux, Windows, and embedded targets.
+> * **AI / LLM Development Transparency Disclosure:** SIAR's extensive architectural specifications (176 specifications across 514k+ lines), wiki documentation, and codebase are developed with the assistance of advanced Artificial Intelligence / Large Language Models (AI/LLMs) working under human architectural direction and verification.
+> * **Call for Independent Security Research & Audits:** Because SIAR is designed for post-infrastructure, disaster-recovery, and high-threat environments, independent third-party security researchers and protocol engineers are invited to perform formal mathematical verification, cryptographic audits, memory safety inspections, and fuzz testing across the cryptography (`siar-crypto`, `siar-crypto-mls`, `siar-crypto-advanced`), wire framing (`siar-protocol`, `siar-protocol-ext`), transport/routing, storage, and media subsystems.
 >
-> **DO NOT deploy SIAR in production, life-safety, high-threat, or operational environments until formal independent audits and the v0.1.0 milestone release are complete.**
+> **Security Advisory:** Exercise appropriate diligence in evaluation environments. Full production and life-critical operational deployments should await formal independent third-party cryptographic audits.
 
 ---
 

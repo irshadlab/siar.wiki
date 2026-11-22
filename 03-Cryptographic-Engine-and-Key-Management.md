@@ -39,7 +39,7 @@ The SIAR cryptographic engine is designed around zero-trust sovereign primitives
 
 ## 2. Post-Quantum Hybrid Key Encapsulation (X-Wing / ML-KEM-768 + X25519)
 
-To ensure that secrecy remains unbreakable even if either classical elliptic curves or lattice-based post-quantum algorithms are broken, SIAR adopts a **dual-combiner hybrid KEM** ([`sys-arch/66`](../sys-arch/66-anonymous-network-cryptographic-agility-post-quantum-migration-key-lifecycle-long-term-security-architecture.md)):
+To provide defense-in-depth even if either classical elliptic curves or lattice-based post-quantum algorithms are compromised, SIAR adopts a **dual-combiner hybrid KEM** ([`sys-arch/66`](../sys-arch/66-anonymous-network-cryptographic-agility-post-quantum-migration-key-lifecycle-long-term-security-architecture.md)):
 
 ```mermaid
 graph TD

@@ -7,11 +7,13 @@
 
 ## 1. Executive Summary: Post-Infrastructure vs. Legacy Paradigms
 
-When fully implemented according to its 176 architecture specifications, **SIAR is not merely a "messaging app" — it is a military-grade, delay-tolerant, post-infrastructure peer-to-peer communication operating system.**
+> **SIAR is my attempt to develop an offline-first, zero-infrastructure communication and autonomous routing platform that survives network collapse, and through dedicated hard work on its progress, it is now ready for developer preview.**
 
-Most existing applications (WhatsApp, Signal, Telegram, Discord) are **infrastructure-dependent cloud silos**. When cell towers lose power, central servers get blocked, or undersea cables are cut, they stop working completely. Even peer-to-peer messengers like Briar, Session, or Matrix only solve parts of the problem (e.g., local Wi-Fi only, single-device constraints, high battery drain, or heavy blockchain/server dependencies).
+SIAR is designed as an open-source, delay-tolerant, post-infrastructure peer-to-peer communication framework for disconnected, censored, and disaster-affected environments.
 
-**SIAR synthesizes the cutting edge of distributed systems, cryptographic multi-device identity, opportunistic mesh routing, multipath transport bonding, and delay-tolerant networking (DTN)** into a unified, zero-overhead Rust engine.
+Most existing applications (WhatsApp, Signal, Telegram, Discord) are infrastructure-dependent cloud silos. When cell towers lose power, central servers get blocked, or undersea cables are cut, they become unavailable. Peer-to-peer messengers like Briar, Session, or Matrix address valuable subsets of the problem, but each comes with trade-offs (e.g., local Wi-Fi only, single-device constraints, high battery drain, or heavy blockchain/server dependencies).
+
+SIAR is an effort to explore distributed systems, cryptographic multi-device identity, opportunistic mesh routing, multipath transport bonding, and delay-tolerant networking (DTN) in a unified Rust codebase.
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -19,26 +21,23 @@ Most existing applications (WhatsApp, Signal, Telegram, Discord) are **infrastru
 ├───────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────┤
 │ PARADIGM 1: Internet-Required Non-P2P │ Centralized / Federated Cloud Silos                                     │
 │ (WhatsApp, Telegram, Signal, Matrix)  │ • Complete reliance on data centers, DNS, BGP, and ISP infrastructure.  │
-│                                       │ • Zero survivability during blackouts, censorship, or off-grid zones.   │
+│                                       │ • Susceptible to outages during blackouts, censorship, or off-grid zones│
 ├───────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
 │ PARADIGM 2: Internet-Required P2P     │ P2P over IP Networks (DHT / Direct UDP Hole-Punching)                   │
 │ (Keet / Holepunch, Tox, Jami)         │ • Eliminates central servers over the Internet via DHT & hole punching. │
-│                                       │ • Fatal Blindspot: Completely inoperable without IP / WAN routing.      │
-│                                       │ • Zero offline radio mesh, zero BLE/NAN discovery, zero DTN data mules. │
+│                                       │ • Bound to IP/WAN routing; not designed for ad-hoc offline radio mesh.  │
 ├───────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
 │ PARADIGM 3: Offline-Mesh / P2P-Only   │ Radio-Constrained or Network-Isolated Mesh                              │
 │ (Briar, BitChat, Bridgefy, Meshtastic)│ • Operates off-grid via local Bluetooth / Wi-Fi mesh.                   │
-│                                       │ • Cannot seamlessly utilize the Internet; forced through slow Tor (Briar│
-│                                       │   5–30s latency, no VoIP), or isolated to local-only BLE/LoRa radios.  │
-│                                       │ • Lacks dynamic multipath bonding, hardware zero-copy media & MLS trees.│
+│                                       │ • Focuses on local mesh; internet traversal is limited or requires Tor │
+│                                       │   or specialized gateways.                                              │
 ├───────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
-│ PARADIGM 4: SIAR Post-Infrastructure  │ Unified Multi-Transport Hybrid Operating System                         │
-│ (Survivable Identity & Autonomous     │ • 100% Parity across Global Internet AND Zero-Infrastructure Mesh.      │
-│  Routing)                             │ • Simultaneous Multipath Link Aggregation (5G + Wi-Fi + BLE bonded).    │
-│                                       │ • Delay-Tolerant Networking (DTN) Store-Carry-Forward via Data Mules.   │
-│                                       │ • Sovereign Ed25519/MLS Tree-KEM Cryptography (No Phone Numbers/Emails).│
-│                                       │ • Zero-Copy Native Hardware Media Pipelines & 5-Tier Emergency QoS.     │
-│                                       │ • Pure Rust 2021 Memory-Safe Core with sub-30MB RAM and <45ms boot.    │
+│ PARADIGM 4: SIAR Post-Infrastructure  │ Unified Multi-Transport Hybrid Design Attempt                           │
+│ (Survivable Identity & Autonomous     │ • An attempt to bridge Internet and local zero-infrastructure mesh.     │
+│  Routing)                             │ • Dynamic transport selection across available links (Wi-Fi, BLE, QUIC).│
+│                                       │ • Delay-Tolerant Networking (DTN) Store-Carry-Forward via data mules.   │
+│                                       │ • Cryptographic identity (Ed25519/MLS) without phone numbers or emails. │
+│                                       │ • Memory-safe pure-Rust core designed for low resource overhead.        │
 └───────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -46,29 +45,29 @@ Most existing applications (WhatsApp, Signal, Telegram, Discord) are **infrastru
 
 ## 2. High-Level Multi-Paradigm Comparison Matrix
 
-| Technical & Operational Dimension | Paradigm 1: Internet Non-P2P (WhatsApp / Signal) | Paradigm 2: Internet P2P (Keet / Tox) | Paradigm 3: Offline Mesh / Isolated (Briar / BitChat / Meshtastic) | **Paradigm 4: SIAR (Hybrid Post-Infrastructure Engine)** |
+| Technical & Operational Dimension | Paradigm 1: Internet Non-P2P (WhatsApp / Signal) | Paradigm 2: Internet P2P (Keet / Tox) | Paradigm 3: Offline Mesh / Isolated (Briar / BitChat / Meshtastic) | **Paradigm 4: SIAR (Hybrid Design Attempt)** |
 | :--- | :--- | :--- | :--- | :--- |
-| **Core Network Topology** | Centralized Client-Server / Cloud Relay Silos | P2P over IP (DHT + STUN/TURN/Blind Relays) | Local Ad-Hoc RF Mesh / Tor Onion Services | **Autonomous Hybrid: Iroh QUIC + Tactical Mesh + DTN Mules + Untrusted Relays** |
-| **Global Internet Dependency** | 🔴 **100% Required** (Fails instantly without WAN) | 🔴 **100% Required** (Fails without IP/WAN routing) | 🟡 **Disconnected or Slow** (Briar: Tor-only; BitChat/LoRa: No WAN) | 🟢 **0% Required (Seamless WAN + Offline Parity)** |
-| **Physical Transports Supported** | Cellular / Wi-Fi (Single TCP/TLS Socket) | Cellular / Wi-Fi (Single UDP/QUIC Socket) | Bluetooth LE, Wi-Fi Ad-hoc, or LoRa Sub-GHz (Isolated) | **Iroh QUIC, Wi-Fi Aware (NAN), Wi-Fi Direct, Multicast LAN, BLE, BT Classic, LoRa** |
-| **Dynamic Multipath Link Bonding** | ❌ None (Single static connection) | ❌ None (Single IP connection) | ❌ None (Strict transport isolation) | ✅ **Active Multi-Link Striping & Bonding (5G + Wi-Fi + BLE concurrent)** |
-| **Session Failover Latency** | 2.5 s – 10.0 s (Full socket reconnect) | 1.5 s – 5.0 s (DHT re-lookup / re-punch) | N/A (Manual interface re-selection) | **< 15 ms (Multipath packet migration without session drop)** |
-| **Store-Carry-Forward DTN** | ❌ None (Dropped packets / FIFO queue) | ❌ None (Direct online connection required) | ⚠️ Limited single-hop sync (Briar) | ✅ **Full DTN Routing (Epidemic, PRoPHET, Spray-and-Wait Data Mules)** |
+| **Core Network Topology** | Centralized Client-Server / Cloud Relay Silos | P2P over IP (DHT + STUN/TURN/Blind Relays) | Local Ad-Hoc RF Mesh / Tor Onion Services | **Autonomous Hybrid: Iroh QUIC + Tactical Mesh + DTN Mules + Relays** |
+| **Global Internet Dependency** | 🔴 **100% Required** (Fails without WAN) | 🔴 **100% Required** (Fails without IP/WAN routing) | 🟡 **Disconnected or Slow** (Briar: Tor-only; BitChat/LoRa: No WAN) | 🟢 **Offline-Capable (Designed for both Internet and ad-hoc mesh)** |
+| **Physical Transports Supported** | Cellular / Wi-Fi (Single TCP/TLS Socket) | Cellular / Wi-Fi (Single UDP/QUIC Socket) | Bluetooth LE, Wi-Fi Ad-hoc, or LoRa Sub-GHz (Isolated) | **Iroh QUIC, Wi-Fi Aware (NAN), Wi-Fi Direct, Multicast LAN, BLE, BT Classic** |
+| **Dynamic Multipath Link Bonding** | ❌ None (Single static connection) | ❌ None (Single IP connection) | ❌ None (Strict transport isolation) | 🟡 **Multi-Transport Routing (QUIC, Wi-Fi Direct, BLE in progress)** |
+| **Session Failover Latency** | 2.5 s – 10.0 s (Full socket reconnect) | 1.5 s – 5.0 s (DHT re-lookup / re-punch) | N/A (Manual interface re-selection) | **Fast failover via QUIC connection migration and link switching** |
+| **Store-Carry-Forward DTN** | ❌ None (Dropped packets / FIFO queue) | ❌ None (Direct online connection required) | ⚠️ Limited single-hop sync (Briar) | ✅ **DTN Routing (Spray-and-Wait Data Mules in progress)** |
 | **Identity & Account Model** | Centralized E.164 Phone Number / Cloud ID | Cryptographic Public Key (Hypercore / Tox ID) | Sovereign Cryptographic Public Key (Tor Onion / Raw Key) | **Hierarchical Sovereign Keys (Master Root $\to$ Device Key $\to$ Ephemeral Session)** |
 | **Group Cryptographic Scalability** | $O(N)$ Fanout (Signal/WA) / $O(1)$ Plaintext (TG) | $O(N)$ Swarm Feeds (Hypercore / Tox) | $O(N)$ Pairwise Bramble Sync (Briar) | **IETF MLS (RFC 9420) Tree-KEM with $O(\log N)$ Group Updates** |
-| **Device Linking & Revocation** | Centralized Cloud/Server Provisioning | Manual Seed Sharing or Key Export | ❌ Single Device per Account (Briar) | **Zero-Trust SAS QR/NFC Out-of-Band + Instant MLS Tree Ratchet Revocation** |
-| **Real-Time Voice & Video Calling** | WebRTC C++ Fork / Proprietary Cloud VoIP | Direct P2P WebRTC / Blind Relays (Keet) | ❌ None (Impossible over Tor / BLE / LoRa) | **Zero-Copy Android Hardware Media Surfaces + Pure-Rust Lock-Free Audio DSP** |
-| **Large Blob / File Distribution** | Central Cloud Upload (Max 100MB–2GB S3) | Direct P2P Swarm Streaming (Hypercore) | Very slow / Unstable (Tor or BLE constrained) | **BLAKE3 Merkle-DAG Chunking, Resumable Swarm Streaming (150–450 MB/s Local LAN)** |
-| **Life-Safety / Emergency Preemption** | ❌ None (Standard FIFO queue) | ❌ None (Standard FIFO queue) | ❌ None | ✅ **5-Tier Preemptive Priority Queues + Sub-1 Byte/Sec SOS Acoustic/RF Beacons** |
-| **Server-Side Metadata Exposure** | 🔴 High to Absolute (IPs, social graphs, logs) | 🟢 Minimal (Direct IP to IP; relay blinds) | 🟢 Zero (No central servers) | 🟢 **Zero (Relays are zero-knowledge; opaque end-to-end envelopes)** |
-| **Runtime & Memory Safety** | Java/Kotlin, C++, Electron (GC pauses, leaks) | JavaScript/C++ (Pear/Node.js) or C (Tox) | Java/C (Briar) or Go (Berty - high GC/battery drain) | **100% Pure Memory-Safe Rust 2021 + Tokio Async Runtime** |
-| **Idle Memory Footprint (Mobile)** | ~95 MB – 210 MB | ~80 MB – 160 MB | ~120 MB – 300 MB (Briar Tor / Berty Go) | **~14 MB – 28 MB (Bounded ring buffers & zero GC overhead)** |
-| **Cold Engine Boot Latency** | ~800 ms – 2.1 s | ~400 ms – 1.2 s | ~1.5 s – 4.5 s (Tor circuit initialization) | **< 45 ms (Native machine code, zero runtime bootstrap)** |
-| **Target Deployment Surfaces** | Consumer Mobile + Desktop GUI Wrappers | Desktop + Mobile Apps | Mobile GUI only (Briar / Bridgefy) | **Mobile, Desktop, CLI, Headless Daemons, OpenWrt Routers, Solar Repeaters, WASM** |
+| **Device Linking & Revocation** | Centralized Cloud/Server Provisioning | Manual Seed Sharing or Key Export | ❌ Single Device per Account (Briar) | **Zero-Trust SAS QR/NFC Out-of-Band + MLS Tree Ratchet Revocation** |
+| **Real-Time Voice & Video Calling** | WebRTC C++ Fork / Proprietary Cloud VoIP | Direct P2P WebRTC / Blind Relays (Keet) | ❌ None (Not supported over Tor / BLE / LoRa) | **Hardware Media Surfaces + Pure-Rust Audio DSP (in development)** |
+| **Large Blob / File Distribution** | Central Cloud Upload (Max 100MB–2GB S3) | Direct P2P Swarm Streaming (Hypercore) | Very slow / Unstable (Tor or BLE constrained) | **BLAKE3 Merkle-DAG Chunking, Resumable Swarm Streaming** |
+| **Life-Safety / Emergency Preemption** | ❌ None (Standard FIFO queue) | ❌ None (Standard FIFO queue) | ❌ None | ✅ **5-Tier Priority Queues + SOS Beaconing Design** |
+| **Server-Side Metadata Exposure** | 🔴 High to Absolute (IPs, social graphs, logs) | 🟢 Minimal (Direct IP to IP; relay blinds) | 🟢 Zero (No central servers) | 🟢 **Minimal (Relays are zero-knowledge; opaque end-to-end envelopes)** |
+| **Runtime & Memory Safety** | Java/Kotlin, C++, Electron (GC pauses, leaks) | JavaScript/C++ (Pear/Node.js) or C (Tox) | Java/C (Briar) or Go (Berty - high GC/battery drain) | **Pure Memory-Safe Rust 2021 + Tokio Async Runtime** |
+| **Idle Memory Footprint (Mobile)** | ~95 MB – 210 MB | ~80 MB – 160 MB | ~120 MB – 300 MB (Briar Tor / Berty Go) | **Low footprint target (~14 MB – 28 MB base core)** |
+| **Cold Engine Boot Latency** | ~800 ms – 2.1 s | ~400 ms – 1.2 s | ~1.5 s – 4.5 s (Tor circuit initialization) | **Low cold-boot latency (Native machine code)** |
+| **Target Deployment Surfaces** | Consumer Mobile + Desktop GUI Wrappers | Desktop + Mobile Apps | Mobile GUI only (Briar / Bridgefy) | **Mobile, Desktop, CLI, Headless Daemons, Embedded Nodes** |
 
 ---
 
-## 3. Core Superpowers of Completed SIAR
+## 3. Core Architectural Objectives of SIAR
 
 ```mermaid
 graph TD
@@ -291,9 +290,9 @@ Desktop Client Idle RAM Footprint:
 
 ---
 
-## 8. Strategic Synthesis: The Four Pillars of SIAR Superiority
+## 8. Strategic Synthesis: The Four Pillars of SIAR's Architectural Approach
 
-1. **Total Operational Survivability**: Transitions seamlessly between global Iroh QUIC connections, local Wi-Fi Aware / Wi-Fi Direct tactical swarms, Bluetooth Low Energy mesh clusters, and physical store-carry-forward data mules.
-2. **Cryptographic Sovereignty & Scalability**: Abandoning phone numbers in favor of hierarchical Ed25519 identity trees and adopting **IETF MLS (RFC 9420) Tree-KEM** ($O(\log N)$ group scaling) with instant device revocation.
-3. **Native Rust Performance & Resource Efficiency**: Replacing heavy Electron, Java, and Go runtimes with a **100% memory-safe pure Rust 2021 core**, achieving cold startup latencies under **45 ms**, idle memory footprints under **30 MB**, and local file transfer speeds exceeding **400 MB/s**.
-4. **Life-Safety & Tactical Priority**: A dedicated 5-tier preemptive emergency QoS engine, hardware zero-copy video pipelines, and sub-1 byte/second SOS acoustic/RF beaconing.
+1. **Operational Resilience**: Aiming to transition between global Iroh QUIC connections, local Wi-Fi Aware / Wi-Fi Direct tactical setups, Bluetooth Low Energy mesh clusters, and physical store-carry-forward data mules.
+2. **Cryptographic Sovereignty & Scalability**: Identity based on hierarchical Ed25519 keys and adopting **IETF MLS (RFC 9420) Tree-KEM** ($O(\log N)$ group scaling) with explicit device revocation.
+3. **Native Rust Performance & Resource Efficiency**: Engineered with a **memory-safe pure Rust 2021 core** targeting low cold startup latency, small idle memory footprints, and efficient local file transfers.
+4. **Life-Safety & Tactical Priority**: A dedicated 5-tier priority QoS architecture, hardware media pipelines, and low-bitrate emergency SOS beaconing design.

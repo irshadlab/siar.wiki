@@ -2,16 +2,16 @@
 
 > **Authoritative Specification:** [`sys-arch/`](../sys-arch/), [`SIAR_SYSTEM_ARCHITECTURE_DESIGN_RATIONALE.md`](../SIAR_SYSTEM_ARCHITECTURE_DESIGN_RATIONALE.md), [`SIAR_SYSTEM_CAPABILITIES_AND_COMPARISON.md`](../SIAR_SYSTEM_CAPABILITIES_AND_COMPARISON.md)  
 > **Corpus Scope:** 176 Architecture Specifications (Parts 01–33, UI-UX 01–27, Parts 34–150; 514k+ lines, 875k+ words)  
-> **Key Crates:** [`crates/siar-domain`](../crates/siar-domain), [`crates/siar-protocol`](../crates/siar-protocol), [`crates/siar-protocol-ext`](../crates/siar-protocol-ext), [`crates/siar-capability`](../crates/siar-capability), [`crates/siar-routing-policy`](../crates/siar-routing-policy)
-**DO NOT deploy SIAR in production, life-safety, high-threat, or operational environments until formal independent audits and the v0.1.0 milestone release are complete.**
+> **Key Crates:** [`crates/siar-domain`](../crates/siar-domain), [`crates/siar-protocol`](../crates/siar-protocol), [`crates/siar-protocol-ext`](../crates/siar-protocol-ext), [`crates/siar-capability`](../crates/siar-capability), [`crates/siar-routing-policy`](../crates/siar-routing-policy)  
+> **Personal Note:** **SIAR is my attempt to develop an offline-first, zero-infrastructure communication and autonomous routing platform that operates when centralized networks fail, and through hard work on its progress, it is now ready for developer preview.** Binaries and crates are available for developer testing and evaluation. Avoid life-critical operational deployments until formal independent security audits are complete.
 
 ---
 
 ## 1. Architectural Philosophy & The 4 Communication Paradigms
 
-Traditional modern messengers (WhatsApp, Signal, Telegram) fundamentally assume an always-on infrastructure: centralized server clusters, public DNS, public key infrastructures (PKI), and continuous cellular/broadband Internet access. When natural disasters strike, telecommunications infrastructure collapses, or state-level censorship severs external backhauls, these apps completely fail.
+Traditional modern messengers (WhatsApp, Signal, Telegram) fundamentally assume an always-on infrastructure: centralized server clusters, public DNS, public key infrastructures (PKI), and continuous cellular/broadband Internet access. When natural disasters strike, telecommunications infrastructure collapses, or censorship severs external backhauls, these apps can become unavailable or restricted.
 
-**SIAR** (Survivable Identity & Autonomous Routing) is engineered from first principles to represent **Paradigm 4: The Post-Infrastructure Unified Operating System**:
+**SIAR** (Survivable Identity & Autonomous Routing) is an open-source initiative and attempt to explore **Paradigm 4: A Unified Hybrid Architecture**:
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -19,26 +19,23 @@ Traditional modern messengers (WhatsApp, Signal, Telegram) fundamentally assume 
 ├───────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────┤
 │ PARADIGM 1: Internet-Required Non-P2P │ Centralized / Federated Cloud Silos                                     │
 │ (WhatsApp, Telegram, Signal, Matrix)  │ • Complete reliance on data centers, DNS, BGP, and ISP infrastructure.  │
-│                                       │ • Zero survivability during blackouts, censorship, or off-grid zones.   │
+│                                       │ • Susceptible to outages during blackouts, censorship, or off-grid zones│
 ├───────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
 │ PARADIGM 2: Internet-Required P2P     │ P2P over IP Networks (DHT / Direct UDP Hole-Punching)                   │
 │ (Keet / Holepunch, Tox, Jami)         │ • Eliminates central servers over the Internet via DHT & hole punching. │
-│                                       │ • Fatal Blindspot: Completely inoperable without IP / WAN routing.      │
-│                                       │ • Zero offline radio mesh, zero BLE/NAN discovery, zero DTN data mules. │
+│                                       │ • Bound to IP/WAN routing; not designed for ad-hoc offline radio mesh.  │
 ├───────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
 │ PARADIGM 3: Offline-Mesh / P2P-Only   │ Radio-Constrained or Network-Isolated Mesh                              │
 │ (Briar, BitChat, Bridgefy, Meshtastic)│ • Operates off-grid via local Bluetooth / Wi-Fi mesh.                   │
-│                                       │ • Cannot seamlessly utilize the Internet; forced through slow Tor (Briar│
-│                                       │   5–30s latency, no VoIP), or isolated to local-only BLE/LoRa radios.  │
-│                                       │ • Lacks dynamic multipath bonding, hardware zero-copy media & MLS trees.│
+│                                       │ • Focuses on local mesh; internet traversal is limited or requires Tor │
+│                                       │   or specialized gateways.                                              │
 ├───────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────┤
-│ PARADIGM 4: SIAR Post-Infrastructure  │ Unified Multi-Transport Hybrid Operating System                         │
-│ (Survivable Identity & Autonomous     │ • 100% Parity across Global Internet AND Zero-Infrastructure Mesh.      │
-│  Routing)                             │ • Simultaneous Multipath Link Aggregation (5G + Wi-Fi + BLE bonded).    │
-│                                       │ • Delay-Tolerant Networking (DTN) Store-Carry-Forward via Data Mules.   │
-│                                       │ • Sovereign Ed25519/MLS Tree-KEM Cryptography (No Phone Numbers/Emails).│
-│                                       │ • Zero-Copy Native Hardware Media Pipelines & 5-Tier Emergency QoS.     │
-│                                       │ • Pure Rust 2021 Memory-Safe Core with sub-30MB RAM and <45ms boot.    │
+│ PARADIGM 4: SIAR Post-Infrastructure  │ Unified Multi-Transport Hybrid Design Attempt                           │
+│ (Survivable Identity & Autonomous     │ • An attempt to bridge Internet and local zero-infrastructure mesh.     │
+│  Routing)                             │ • Dynamic transport selection across available links (Wi-Fi, BLE, QUIC).│
+│                                       │ • Delay-Tolerant Networking (DTN) Store-Carry-Forward via data mules.   │
+│                                       │ • Cryptographic identity (Ed25519/MLS) without phone numbers or emails. │
+│                                       │ • Memory-safe pure-Rust core designed for low resource overhead.        │
 └───────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────┘
 ```
 

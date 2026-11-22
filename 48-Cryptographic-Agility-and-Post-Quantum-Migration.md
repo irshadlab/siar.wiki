@@ -33,7 +33,7 @@ Nation-state signals intelligence (SIGINT) agencies and adversary data centers c
 │ [HKDF-BLAKE3 Combiner Function: PRK = HKDF-Extract(ss_classic || ss_pq)]               │
 │                                        │                                               │
 │                                        ▼                                               │
-│ [Master Session Symmetric Key K (32 Bytes)]: Unbreakable unless BOTH algorithms fall!  │
+│ [Master Session Symmetric Key K (32 Bytes)]: Protected unless both algorithms are compromised  │
 └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
